@@ -29,7 +29,6 @@
     --spento: #8f8778;
   }
   * { box-sizing: border-box; }
-  html, body { height: 100%; }
   body {
     margin: 0;
     background: var(--fondo);
@@ -38,19 +37,19 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: center;
     min-height: 100vh;
-    padding: 24px 16px;
+    padding: 56px 16px 24px;
     text-align: center;
   }
-  main { max-width: 640px; width: 100%; }
+  main { max-width: 960px; width: 100%; }
+  main > p { max-width: 640px; margin-left: auto; margin-right: auto; }
   .logo {
     display: block;
     width: min(100%, 520px);
     height: auto;
     margin: 0 auto 40px;
   }
-  p { margin: 0; font-size: 1.125rem; line-height: 1.6; }
+  main > p { margin-top: 0; margin-bottom: 0; font-size: 1.125rem; line-height: 1.6; }
   p.en { color: var(--spento); font-style: italic; }
   p.stato {
     margin-top: 28px;
@@ -59,6 +58,49 @@
     letter-spacing: 0.3em;
     text-transform: uppercase;
   }
+  a.steam {
+    display: inline-block;
+    margin-top: 22px;
+    padding: 14px 30px;
+    border: 1px solid var(--ottone);
+    border-radius: 3px;
+    background: var(--ottone);
+    color: var(--fondo);
+    font-size: 1.05rem;
+    letter-spacing: 0.04em;
+  }
+  a.steam small { display: block; font-size: 0.8rem; font-style: italic; opacity: 0.8; }
+  a.steam:hover, a.steam:focus { background: transparent; color: var(--ottone); }
+  .trailer {
+    position: relative;
+    display: block;
+    margin: 48px auto 0;
+    aspect-ratio: 16 / 9;
+    border: 0;
+    background: #000;
+  }
+  .trailer img, .trailer iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; object-fit: cover; }
+  .trailer::after {
+    content: "";
+    position: absolute;
+    left: 50%; top: 50%;
+    width: 84px; height: 84px;
+    margin: -42px 0 0 -42px;
+    border-radius: 50%;
+    background: rgba(20, 18, 15, 0.78) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 84 84'%3E%3Cpath d='M34 26l26 16-26 16z' fill='%23c79e3d'/%3E%3C/svg%3E") center / contain no-repeat;
+    border: 1px solid var(--ottone);
+  }
+  .trailer.acceso::after { display: none; }
+  .foto {
+    margin-top: 12px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+  }
+  .foto a { border: 0; display: block; }
+  .foto img { display: block; width: 100%; height: auto; }
+  .foto a:hover img, .foto a:focus img { outline: 1px solid var(--ottone); }
+  @media (max-width: 700px) { .foto { grid-template-columns: repeat(2, 1fr); gap: 8px; } }
   nav {
     margin-top: 48px;
     display: flex;
@@ -83,8 +125,22 @@
   Un survival zombie nella città dopo l'apocalisse, ricostruita via per via dai dati reali: 18&nbsp;km² di mappa con al centro Città Alta, e più di 10.000 morti per le strade.</p>
   <p class="en">The dead were never buried, and now they walk the streets of Bergamo.<br>
   A zombie survival game in a post-apocalyptic city rebuilt street by street from real-world data: 18&nbsp;km² of map, with Città Alta at its heart, and more than 10,000 dead in its streets.</p>
-  <p class="stato">In sviluppo · In development</p>
+  <p class="stato">Prossimamente su Steam · Coming soon on Steam</p>
+  <a class="steam" href="https://store.steampowered.com/app/5710560/Insepulti/?utm_source=sito&amp;utm_campaign=pagina">Aggiungi alla lista dei desideri<small>Wishlist on Steam</small></a>
+
+  <a class="trailer" id="trailer" href="https://youtu.be/YyBHY5OrSQM" aria-label="Guarda il trailer · Watch the trailer">
+    <img src="immagini/trailer.jpg" width="1280" height="720" alt="Il trailer di Insepulti">
+  </a>
+  <div class="foto">
+    <a href="immagini/investe_viale_mappa.jpg"><img src="immagini/investe_viale_mappa_p.jpg" width="960" height="540" loading="lazy" alt="Un fuoristrada investe gli zombie lungo un viale, con la mappa sul telefono e Città Alta sullo sfondo"></a>
+    <a href="immagini/piazza_vecchia_bussola.jpg"><img src="immagini/piazza_vecchia_bussola_p.jpg" width="960" height="540" loading="lazy" alt="Piazza Vecchia, in Città Alta"></a>
+    <a href="immagini/notte_torcia_auto.jpg"><img src="immagini/notte_torcia_auto_p.jpg" width="960" height="540" loading="lazy" alt="Di notte, con la torcia, fra le auto ferme"></a>
+    <a href="immagini/molotov_ponte.jpg"><img src="immagini/molotov_ponte_p.jpg" width="960" height="540" loading="lazy" alt="Una molotov su un ponte, gli zombie in fiamme"></a>
+    <a href="immagini/morla_fuga.jpg"><img src="immagini/morla_fuga_p.jpg" width="960" height="540" loading="lazy" alt="La fuga nel letto della Morla"></a>
+    <a href="immagini/scasso_saracinesca_portico.jpg"><img src="immagini/scasso_saracinesca_portico_p.jpg" width="960" height="540" loading="lazy" alt="Lo scasso di una saracinesca sotto i portici, con gli zombie in arrivo"></a>
+  </div>
   <nav aria-label="Dove trovarci">
+    <a href="https://store.steampowered.com/app/5710560/Insepulti/?utm_source=sito&amp;utm_campaign=pagina">Steam</a>
     <a href="https://github.com/insepulti-game" rel="me">GitHub</a>
     <a href="https://www.youtube.com/@insepulti" rel="me">YouTube</a>
     <a href="https://bsky.app/profile/insepulti.com" rel="me">Bluesky</a>
@@ -96,5 +152,13 @@
   </nav>
 </main>
 <footer><a href="mailto:info@insepulti.com">info@insepulti.com</a></footer>
+<script>
+  // Il trailer si carica da YouTube solo al clic (dominio senza cookie); senza script il link porta su YouTube.
+  document.getElementById('trailer').addEventListener('click', function (e) {
+    e.preventDefault();
+    this.classList.add('acceso');
+    this.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/YyBHY5OrSQM?autoplay=1&rel=0" title="Insepulti: trailer" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';
+  });
+</script>
 </body>
 </html>
